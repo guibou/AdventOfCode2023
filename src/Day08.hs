@@ -4,7 +4,6 @@ import Utils
 import qualified Data.Map.Strict as Map
 import Control.Applicative
 import Text.Megaparsec (oneOf)
-import Data.Foldable (foldl')
 
 fileContent = parseContent $(getFile)
 

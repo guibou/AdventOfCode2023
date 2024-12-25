@@ -1,13 +1,11 @@
 module Day09 where
 
 import Utils
-import Control.Applicative
-import Debug.Trace
 
 fileContent = parseContent $(getFile)
 
 parseContent = unsafeParse $ do
-  some (some parseNumber <* "\n")
+  some (some (parseNumber @Int) <* "\n")
 
 -- * Generics
 solveOasis s = do
@@ -20,10 +18,10 @@ solveOasis s = do
     (head s - prevDiff, last s + nextDiff)
 
 -- * FIRST problem
-day = sum . map (snd . solveOasis)
+day = sum @_ @Int . map (snd . solveOasis)
 
 -- * SECOND problem
-day' = sum . map (fst . solveOasis)
+day' = sum @_ @Int . map (fst . solveOasis)
 
 ex = parseContent [str|0 3 6 9 12 15
 1 3 6 10 15 21

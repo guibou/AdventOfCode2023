@@ -3,8 +3,7 @@ module Day11 where
 import Utils
 import qualified Data.Set as Set
 import qualified Data.Map.Strict as Map
-import Data.List (inits, tails)
-import Debug.Trace (traceShowId)
+import Data.List (tails)
 
 fileContent = parseContent $(getFile)
 
@@ -17,13 +16,13 @@ expand expansion galaxies = do
   let used_rows = Set.map (\(V2 _ y) -> y) galaxies
   let used_columns = Set.map (\(V2 x _) -> x) galaxies
 
-  let unused_rows = traceShowId $ Set.fromList [minimum used_rows .. maximum used_rows] `Set.difference` used_rows
-  let unused_columns = traceShowId $ Set.fromList [minimum used_columns .. maximum used_columns] `Set.difference` used_columns
+  let unused_rows = Set.fromList [minimum used_rows .. maximum used_rows] `Set.difference` used_rows
+  let unused_columns = Set.fromList [minimum used_columns .. maximum used_columns] `Set.difference` used_columns
 
   let expandAGalaxy (V2 x y) = V2 (x + expandedX * (expansion - 1)) (y + expandedY * (expansion - 1))
        where
          expandedX = length $ fst $ Set.split x unused_columns
-         expandedY = traceShowId $ length $ fst $ Set.split y unused_rows
+         expandedY = length $ fst $ Set.split y unused_rows
 
   Set.map expandAGalaxy galaxies
 

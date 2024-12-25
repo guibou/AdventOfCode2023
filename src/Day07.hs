@@ -1,10 +1,8 @@
 module Day07 where
 
 import Utils
-import Control.Applicative
 import Text.Megaparsec (oneOf)
 import qualified Data.Map.Strict as Map
-import Data.List (sortOn)
 import Data.Maybe
 
 fileContent = parseContent $(getFile)

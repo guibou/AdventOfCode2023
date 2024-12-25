@@ -3,9 +3,7 @@
 module Day04 where
 
 import Utils
-import Control.Applicative
 import qualified Data.Set as Set
-import Data.Foldable
 import qualified Data.Map as Map
 
 fileContent = parseContent $(getFile)

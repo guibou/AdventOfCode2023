@@ -1,7 +1,6 @@
 module Day06 where
 
 import Utils
-import Control.Applicative
 
 fileContent = parseContent $(getFile)
 
@@ -30,7 +29,8 @@ day' (unzip -> (times, records)) = do
   let r = read $ concatMap show records
   scoreRace (t :: Int, r)
 
-ex = parseContent [str|Time:      7  15   30
+ex = parseContent [str|\
+Time:      7  15   30
 Distance:  9  40  200
 |]
 

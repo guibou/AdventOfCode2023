@@ -1,7 +1,6 @@
 module Day03 where
 
 import Utils
-import Control.Monad
 import qualified Data.Text as Text
 import Data.Char
 import qualified Data.Map as Map

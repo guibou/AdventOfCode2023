@@ -2,7 +2,6 @@
 module Day05 where
 
 import Utils
-import Control.Applicative
 import Text.Megaparsec (oneOf, sepBy)
 import qualified Data.Map.Strict as Map
 import qualified Data.Range as Range
