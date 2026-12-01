@@ -62,7 +62,7 @@
           "range"
           "regex-tdfa"
           "lens-regex-pcre"
-          "sbv"
+          # "sbv"
         ];
 
         extensions = [
