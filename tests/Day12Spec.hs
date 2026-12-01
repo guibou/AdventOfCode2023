@@ -17,5 +17,5 @@ spec = do
   describe "works" $ do
     it "on first star" $ do
       day fileContent `shouldBe` 7705
-    xit "on second star" $ do
-      day' fileContent `shouldBe` 0
+    it "on second star" $ do
+      day' fileContent `shouldBe` 50338344809230
