@@ -4,6 +4,7 @@ import Data.Text qualified as Text
 import Utils
 import qualified Data.Text.Encoding as Text
 import qualified Data.ByteString.Char8 as BS
+import Control.Parallel.Strategies
 
 default (Int)
 
@@ -68,7 +69,7 @@ generateMatchingCombination t = memoFix3 (generateMatchingCombination' lookup) 0
 -- * FIRST problem
 
 day :: [(Text, [Int])] -> Int
-day input = sum $ map (\(problem, counts) -> generateMatchingCombination problem Nothing counts) input
+day input = sum $ withStrategy (parListChunk 20 rdeepseq) $ map (\(problem, counts) -> generateMatchingCombination problem Nothing counts) input
 
 -- * SECOND problem
 
